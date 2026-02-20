@@ -27,10 +27,5 @@ AnkiConfigCodeBlock =
     AnkiConfigCodeBlockEnd _* Newline
     { return linesToStr(content) }
 
-AnkiCodeBlockStart = '```anki'
-AnkiCodeBlockEnd = '```'
-AnkiCodeBlock =
-    AnkiCodeBlockStart _* Newline
-    content:(!(AnkiCodeBlockEnd _* Newline) line:MiscLine {return line})*
-    AnkiCodeBlockEnd _* Newline
-    {return linesToStr(content)}
+AnkiCodeBlockStart = ticks:$('```' '`'*) 'anki' { fenceLength = ticks.length; return ticks; }
+AnkiCodeBlockEnd = ticks:$('```' '`'*) &{ return ticks.length === fenceLength; }

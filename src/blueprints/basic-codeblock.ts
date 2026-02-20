@@ -41,9 +41,12 @@ export class BasicCodeBlockBlueprint extends CodeBlockBlueprint {
             cloze: note.config.cloze,
         })
 
+        const fenceMatch = note.sourceText.match(/^(`+)/)
+        const fence = fenceMatch?.[1] ?? '```'
+
         let str = ''
 
-        str += '```anki\n'
+        str += `${fence}anki\n`
 
         str += config
 
@@ -55,7 +58,7 @@ export class BasicCodeBlockBlueprint extends CodeBlockBlueprint {
             str += back
         }
 
-        str += '```\n'
+        str += `${fence}\n`
 
         return str
     }
