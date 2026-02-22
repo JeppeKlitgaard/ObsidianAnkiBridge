@@ -1,3 +1,7 @@
+{
+  let fenceLength = 0;
+}
+
 start = (note / MiscLine)*
 
 note =
